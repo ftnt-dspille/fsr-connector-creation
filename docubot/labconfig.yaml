@@ -1,0 +1,22 @@
+# docubot lab configuration for the M365 trial tenant setup chapter.
+# Devices are stable names the spec uses. Tenant hostnames and admin accounts are NOT in this file: set them per
+# machine in docubot/labconfig.local.yaml (gitignored) or DOCUBOT_<DEVICE>_<FIELD> env vars.
+# This repo ships to a public repo, so lint enforces content hygiene (no real hosts, no credential literals).
+contentHygiene: true
+
+devices:
+  # The Entra admin center (app registration pages). Sign-in is manual (DOCUBOT_MANUAL_SIGNIN=1, headed run).
+  entra:
+    type: gui
+    product: entra
+    url: https://entra.microsoft.com
+    user: <admin-upn>
+    pass: "<not used: manual sign-in>"
+
+  # The SharePoint admin center (site and organisation sharing). Set the real -admin URL in labconfig.local.yaml.
+  spadmin:
+    type: gui
+    product: sharepoint-admin
+    url: https://<tenant>-admin.sharepoint.com
+    user: <admin-upn>
+    pass: "<not used: manual sign-in>"
