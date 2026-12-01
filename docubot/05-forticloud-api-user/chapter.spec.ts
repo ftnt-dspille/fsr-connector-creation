@@ -120,13 +120,15 @@ export default chapter('05-forticloud-api-user', {
 
     'fcw05-06-fortiflex-access': async (ctx) => {
       const fc = await ctx.open(forticloud, 'forticloud');
-      await fc.confirmPortalCard('FortiFlex');
+      // Both portals start with NO access: the grant is set, not confirmed. FortiFlex Read/Write - its API
+      // guide says calls that create or change data need read/write or above.
+      await fc.grantPortal('FortiFlex', 'read-write');
       await fc.shot('fcw05-06-fortiflex-access', { expect: /FortiFlex/i });
     },
 
     'fcw05-07-asset-access': async (ctx) => {
       const fc = await ctx.open(forticloud, 'forticloud');
-      await fc.confirmPortalCard('Asset Management');
+      await fc.grantPortal('Asset Management', 'read-write');
       await fc.shot('fcw05-07-asset-access', { expect: /Asset Management/i });
     },
 
@@ -151,14 +153,17 @@ export default chapter('05-forticloud-api-user', {
 
     'fcw05-11-api-user-added': async (ctx) => {
       const fc = await ctx.open(forticloud, 'forticloud');
-      await fc.submitApiUser(API_EMAIL);
-      ctx.scratch.track({ kind: ctx.scratch.kind('api-users'), id: API_EMAIL, label: API_EMAIL });
+      const { id } = await fc.submitApiUser(API_EMAIL, async (milestone) => {
+        if (milestone === 'confirm') await fc.shot('fcw05-11-api-user-confirm', { expect: /confirm the user|Add API User/i });
+      });
+      // Tracked by UUID: API-user rows carry no email, the UUID is the row's only handle.
+      ctx.scratch.track({ kind: ctx.scratch.kind('api-users'), id, label: API_EMAIL });
       await fc.shot('fcw05-11-api-user-added', { expect: /docubot\.scratch@example\.com/i });
     },
 
     'fcw05-12-download-credentials': async (ctx) => {
       const fc = await ctx.open(forticloud, 'forticloud');
-      await fc.openSecurityCheck(API_EMAIL);
+      await fc.openSecurityCheck(await fc.apiUserId());
       // The picture is taken BEFORE anything is typed: the CSV password is the operator's, never automation's.
       await fc.shot('fcw05-12-download-credentials', { expect: /Security Check/i });
       // The operator types the password and Proceeds in the visible window; the download event completes the step.
@@ -191,7 +196,7 @@ export default chapter('05-forticloud-api-user', {
     'fcw05-15-soar-config': async (ctx) => {
       if (!soarLegOn()) { console.log(soarSkipped); return; }
       const fc = await ctx.open(forticloud, 'forticloud');
-      const apiId = await fc.apiUserId(API_EMAIL);
+      const apiId = await fc.apiUserId();
       const soar = await ctx.open(fortisoar, 'soar');
       // Everything but the password is filled by automation; the operator types the credential-file password
       // into the Password field while the step waits for the field to be non-empty (the value is never read).

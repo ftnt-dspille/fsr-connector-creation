@@ -56,7 +56,7 @@ The profile type is locked once the profile is saved. Decide the shape before yo
 
 1. Select **Add Portal**. A list of the account's portals opens.
 2. Select **FortiFlex** and **Asset Management**.
-3. Confirm with **Add**. Each portal appears as a card on the form.
+3. Confirm with **Add**. Each portal appears as a card on the form, with no access granted yet.
 
 <!-- capture: fcw05-05-add-portals -->
 
@@ -66,23 +66,30 @@ The profile type is locked once the profile is saved. Decide the shape before yo
 A portal you leave out of the profile is **undefined**, not denied: it may still be reachable from the Services menu where the portal itself allows open access. To deny a portal, add it and grant it nothing.
 {{% /notice %}}
 
-## 6. Confirm the FortiFlex grant
+## 6. Grant FortiFlex access
 
 <!-- step: fcw05-06-fortiflex-access -->
 
-1. The **FortiFlex** card on the form is the grant itself: this portal build gives the portal's access outright, with no per-portal level selector to set.
+Every portal you add starts with no access. Set the grant on each card.
+
+1. On the **FortiFlex** card, turn on the **Access** switch.
+2. Under **Access Type**, select **Read/Write**.
 
 <!-- capture: fcw05-06-fortiflex-access -->
 
-The FortiFlex API guide is explicit that calls which create or change data need read and write permissions or above - the portal grant carried by the profile is what the API user inherits.
+The FortiFlex API guide says calls that create or change data need read and write permissions or above. The API user inherits the grant on this card.
 
-## 7. Confirm the Asset Management grant
+## 7. Grant Asset Management access
 
 <!-- step: fcw05-07-asset-access -->
 
-1. Confirm the **Asset Management** card is on the form the same way. This is what the asset-management connector's API user needs for registration and asset operations.
+The **Asset Management** card lists the portal's resources, with one column each for **Read Only**, **Read/Write** and **No Access**. Every resource starts at **No Access**.
+
+1. In the top row of the card, select the **Read/Write** column. Every resource below it switches to Read/Write.
 
 <!-- capture: fcw05-07-asset-access -->
+
+The asset-management connector's API user needs this for registration and asset operations.
 
 ## 8. Save the profile
 

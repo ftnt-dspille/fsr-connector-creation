@@ -32,11 +32,13 @@ The Users page lists every user in the account scope with its **Type** (IAM user
 
 <!-- step: fcw05-11-api-user-added -->
 
-1. Select **Add**. The API user appears on the Users page.
+1. Select **Add**. The portal creates the user and opens its details, with a success message.
 
 <!-- capture: fcw05-11-api-user-added -->
 
-The row's username is the **API ID**: the UUID your connector configuration uses as its username.
+If the portal shows a summary grid that asks you to confirm the user, select **Add** there too.
+
+The **API User ID** is the UUID your connector configuration uses as its username. It is also the user's **Username/Role/ID** on the Users page. The Users page shows no email for API users.
 
 ## 4. Download the credentials
 
@@ -98,10 +100,10 @@ The credential file and the portal each connector talks to map into the two Fort
 
 | Connector config field | Value | Source |
 |---|---|---|
-| FortiFlex **Username** | the API user's ID | the Users page row (and the credential file) |
+| FortiFlex **Username** | the API user's ID | the API User ID on the user's details (and the credential file) |
 | FortiFlex **Password** | the credential-file password | set in the Security Check dialog |
 | FortiFlex **Client ID** | `flexvm` | the FortiFlex API guide's token request |
-| Asset Management **API ID** | the API user's ID (UUID) | the Users page row |
+| Asset Management **API ID** | the API user's ID (UUID) | the API User ID on the user's details |
 | Asset Management **Password** | the credential-file password | set in the Security Check dialog |
 | Asset Management **Client ID** | `assetmanagement` | the FortiCloud Asset Management portal |
 
