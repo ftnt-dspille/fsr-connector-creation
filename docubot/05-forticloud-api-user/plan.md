@@ -24,8 +24,9 @@ Adding an API user) and the FortiFlex API guide's "To create an API user".
 4. Fill name, description, Status Active - capture the filled form (`fcw05-04-profile-details`).
 5. **Add Portal**, select FortiFlex and Asset Management, **Add** - capture the picker and the cards on the form
    (`fcw05-05-add-portals`, `fcw05-05-add-portals-cards`).
-6. Set the FortiFlex card to Read and Write - capture the card (`fcw05-06-fortiflex-access`).
-7. Set the Asset Management card's access - capture the card (`fcw05-07-asset-access`).
+6. Confirm the FortiFlex card is on the form (this build grants the portal outright; no access-level
+   selector) - capture it (`fcw05-06-fortiflex-access`).
+7. Confirm the Asset Management card - capture it (`fcw05-07-asset-access`).
 8. **Save** - capture the profile in the list (`fcw05-08-profile-saved`). The profile is a scratch object: tracked
    the moment it exists, deleted by teardown.
 9. Open **Users** - capture the list (`fcw05-09-users-page`).
@@ -71,10 +72,14 @@ Adding an API user) and the FortiFlex API guide's "To create an API user".
   stay open for the run; the chapter needs the operator present anyway at the Security Check step. Liveness
   scans every page in the context, because a fresh tab may not inherit the per-tab session - the driver adopts
   the keeper's signed-in IAM tab.
-- STILL UNCONFIRMED (the keeper mapping pass answers these): whether a fresh tab inherits the session, the
-  signed-in Services menu mechanics, the IAM app's left-nav shape, the portal picker, the card access controls
-  and the Users page's Add New menu. Tighten any of those in `src/products/forticloud/*` only (one place), not
-  in the spec.
+- INTERIOR LIVE-CONFIRMED (keeper mapping pass): the app is one main frame, hash-routed (#/permissions,
+  #/users, #/permissions/create); accessible names carry invisible extra content so role locators never use
+  exact:; the create form is "New Portal Permission Profile" with placeholder-addressed fields, native Status
+  (Active/Inactive) and Type (Local/Organization, default Local) selects, an inline portal-checkbox picker
+  (input id = portal name) confirmed by its own Add button, and chips with no per-portal access-level control;
+  the save button is Submit; list deletes are row-checkbox + top Delete; the Users Add New menu offers IAM
+  User / API User / Partner Role. The API-user form and the Security Check dialog stay unconfirmed - the
+  driver addresses them defensively and the first live run confirms them.
 - The credential file's format decides step 13's path: a plain CSV renders straight from the run's downloaded
   copy; a password-protected container needs the operator to extract the CSV and set DOCUBOT_CREDENTIALS_CSV.
   The discovery pass shows which one reality is.

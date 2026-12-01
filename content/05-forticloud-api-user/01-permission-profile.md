@@ -66,21 +66,21 @@ The profile type is locked once the profile is saved. Decide the shape before yo
 A portal you leave out of the profile is **undefined**, not denied: it may still be reachable from the Services menu where the portal itself allows open access. To deny a portal, add it and grant it nothing.
 {{% /notice %}}
 
-## 6. Grant FortiFlex access
+## 6. Confirm the FortiFlex grant
 
 <!-- step: fcw05-06-fortiflex-access -->
 
-1. On the **FortiFlex** card, set the access to **Read and Write** or above.
+1. The **FortiFlex** card on the form is the grant itself: this portal build gives the portal's access outright, with no per-portal level selector to set.
 
 <!-- capture: fcw05-06-fortiflex-access -->
 
-The FortiFlex API guide is explicit: calls that create or change data (a new configuration, a VM update) need read and write permissions or above.
+The FortiFlex API guide is explicit that calls which create or change data need read and write permissions or above - the portal grant carried by the profile is what the API user inherits.
 
-## 7. Grant Asset Management access
+## 7. Confirm the Asset Management grant
 
 <!-- step: fcw05-07-asset-access -->
 
-1. On the **Asset Management** card, set the access the connector needs (read and write for registration and asset management operations).
+1. Confirm the **Asset Management** card is on the form the same way. This is what the asset-management connector's API user needs for registration and asset operations.
 
 <!-- capture: fcw05-07-asset-access -->
 
@@ -88,7 +88,7 @@ The FortiFlex API guide is explicit: calls that create or change data (a new con
 
 <!-- step: fcw05-08-profile-saved -->
 
-1. Select **Save**. The profile is now available to assign to users.
+1. Select **Submit**. The profile is now available to assign to users.
 
 <!-- capture: fcw05-08-profile-saved -->
 

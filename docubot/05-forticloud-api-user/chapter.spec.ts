@@ -120,13 +120,13 @@ export default chapter('05-forticloud-api-user', {
 
     'fcw05-06-fortiflex-access': async (ctx) => {
       const fc = await ctx.open(forticloud, 'forticloud');
-      await fc.setCardAccess('FortiFlex');
+      await fc.confirmPortalCard('FortiFlex');
       await fc.shot('fcw05-06-fortiflex-access', { expect: /FortiFlex/i });
     },
 
     'fcw05-07-asset-access': async (ctx) => {
       const fc = await ctx.open(forticloud, 'forticloud');
-      await fc.setCardAccess('Asset Management');
+      await fc.confirmPortalCard('Asset Management');
       await fc.shot('fcw05-07-asset-access', { expect: /Asset Management/i });
     },
 
