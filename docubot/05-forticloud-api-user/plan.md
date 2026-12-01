@@ -23,7 +23,7 @@ Adding an API user) and the FortiFlex API guide's "To create an API user".
 3. **Add New** - capture the blank New Portal Permission Profiles form (`fcw05-03-new-profile`).
 4. Fill name, description, Status Active - capture the filled form (`fcw05-04-profile-details`).
 5. **Add Portal**, select FortiFlex and Asset Management, **Add** - capture the picker and the cards on the form
-   (`fcw05-05-add-portals`, `fcw05-05-portals-added`).
+   (`fcw05-05-add-portals`, `fcw05-05-add-portals-cards`).
 6. Set the FortiFlex card to Read and Write - capture the card (`fcw05-06-fortiflex-access`).
 7. Set the Asset Management card's access - capture the card (`fcw05-07-asset-access`).
 8. **Save** - capture the profile in the list (`fcw05-08-profile-saved`). The profile is a scratch object: tracked
@@ -34,13 +34,25 @@ Adding an API user) and the FortiFlex API guide's "To create an API user".
 12. **Download Credentials** - capture the Security Check dialog BEFORE anything is typed
     (`fcw05-12-download-credentials`), then the operator types the CSV password and Proceeds while the step waits
     for the download. Automation never types that password.
+13. Open the credential file - the run reads its own downloaded copy (or DOCUBOT_CREDENTIALS_CSV when the file is
+    password-protected and the operator extracted it) and renders every value cell REDACTED through
+    capture.terminal (`fcw05-13-open-credentials`). The run's own copy is deleted after the picture.
+14. FortiSOAR (needs DOCUBOT_SOAR_LEG=1 and a configured `soar` device with the FortiFlex connector installed):
+    open the FortiFlex connector's Configurations tab (`fcw05-14-soar-connector`), add the configuration with the
+    API ID and Client ID filled by automation while the operator types the credential-file password into the
+    Password field (the field is only checked for non-empty, never read), capture the filled form
+    (`fcw05-15-soar-config`), Save runs the health check, and the result is captured (`fcw05-16-soar-health`).
+    Without the flag the steps log SKIPPED and their pictures stay absent.
 
 ## Cleanup requirements
 
-- Teardown deletes the API user first, then the permission profile (children before parents), each with a
-  read-back proof. Sweep at run start covers a dead run's ledger.
-- The downloaded CSV is inert once the user is deleted; it stays on the operator's machine.
-- Nothing else in the account changes: the chapter never edits the SysAdmin profile and never touches other users.
+- Teardown deletes, newest first: the FortiSOAR connector configuration (read back through the connectors UI),
+  the API user, then the permission profile - each with a read-back proof. Sweep at run start covers a dead
+  run's ledger.
+- The downloaded CSV is deleted by the run after its redacted picture (step 13); it is inert once the user is
+  deleted. An operator-provided DOCUBOT_CREDENTIALS_CSV file is never touched.
+- Nothing else in the account or the box changes: the chapter never edits the SysAdmin profile, never touches
+  other users, and never saves anything on FortiSOAR but the one tracked configuration.
 
 ## Notes for the author
 
@@ -49,7 +61,14 @@ Adding an API user) and the FortiFlex API guide's "To create an API user".
   signed-in marker, the Services > IAM launch (popup or same tab), the portal picker shape (checkbox vs row),
   the card access controls (role-based vs resource-based) and the Users page's Add New menu. Tighten the
   selectors in `src/products/forticloud/*` only (one place), not in the spec.
+- The credential file's format decides step 13's path: a plain CSV renders straight from the run's downloaded
+  copy; a password-protected container needs the operator to extract the CSV and set DOCUBOT_CREDENTIALS_CSV.
+  The discovery pass shows which one reality is.
+- The FortiSOAR leg needs the FortiFlex connector installed on the lab box (Discover or upload) and real device
+  credentials in labconfig.local.yaml or DOCUBOT_SOAR_* env. The connector config the run saves is tracked as
+  `FortiFlex::<config name>` (the fsr-connector-config scratch kind) and removed with a read-back proof.
 - The API user email is a fixed `docubot.scratch@example.com` (masked in every picture by the e-mail mask). A
   same-named object that no run tagged fails the run with a clear reason instead of being deleted.
-- The Security Check dialog belongs to the account's browser session: the CSV download event is the step's
-  completion proof, so the operator's password typing happens inside the step's timeout.
+- The Security Check dialog and the FortiSOAR Password field both belong to the operator: automation checks the
+  field is non-empty and never reads the value. The CSV download event completes step 12; the Save click
+  completes step 15.

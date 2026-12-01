@@ -30,3 +30,13 @@ devices:
     url: https://support.fortinet.com
     user: <forticloud-account-email>
     pass: "<not used: sign-in is manual>"
+
+  # The lab FortiSOAR the FortiSOAR leg (steps 14-16) adds the FortiFlex configuration to. Set the real box in
+  # labconfig.local.yaml (url/user/pass, or a pyfsr instance alias), and run the leg with DOCUBOT_SOAR_LEG=1:
+  # without the flag the leg's steps log SKIPPED and their pictures stay absent. The connector must be installed.
+  soar:
+    type: gui
+    product: fortisoar
+    url: https://fortisoar.example.com
+    user: csadmin
+    pass: "<set in labconfig.local.yaml>"

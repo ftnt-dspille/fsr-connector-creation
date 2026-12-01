@@ -52,7 +52,47 @@ The row's username is the **API ID**: the UUID your connector configuration uses
 Downloading credentials resets the API user's security credentials every time: any password from an earlier download becomes invalid. Download once, store the password with the rest of the lab's environment file, and do not re-download casually.
 {{% /notice %}}
 
-## 5. Wire the credentials into the connector configs
+## 5. Open the credential file
+
+<!-- step: fcw05-13-open-credentials -->
+
+1. Open the downloaded credential file. It is password-protected: the password is the one set in the Security Check dialog.
+
+<!-- capture: fcw05-13-open-credentials -->
+
+The file is a CSV with the API user's credentials: the **API ID** (the UUID username) and the password. The picture above shows the file's shape with every value redacted - never share an unredacted credential file, and never commit one.
+
+{{% notice note %}}
+Downloading the credentials a second time resets the user's password and invalidates the first file, so the copy on disk stops working the moment anyone re-downloads. Store the password with the lab's environment file and keep one download per user.
+{{% /notice %}}
+
+## 6. Add the credentials to FortiSOAR
+
+The connector config takes the API ID as its username and the credential-file password. The chapter's run adds the configuration to the lab's FortiSOAR with the scratch API user, photographs the form and the health check, and removes the configuration afterwards - follow the same steps with your own API user and keep the configuration.
+
+<!-- step: fcw05-14-soar-connector -->
+
+1. In FortiSOAR, open **Automation** > **Connectors** (the Content Hub's connector list) and open the **FortiFlex** connector. The connector must be installed first.
+
+<!-- capture: fcw05-14-soar-connector -->
+
+2. On the **Configurations** tab, select **Add New Configuration**.
+
+<!-- step: fcw05-15-soar-config -->
+
+3. Fill the configuration: a **Configuration Name**, the **Server URL** (`https://support.fortinet.com`), the **Username** (the API ID from the credential file), and the **Client ID** (`flexvm`). Type the credential-file password into the **Password** field.
+
+<!-- capture: fcw05-15-soar-config -->
+
+4. Select **Save**. The connector runs a health check against FortiFlex with the new credentials.
+
+<!-- step: fcw05-16-soar-health -->
+
+<!-- capture: fcw05-16-soar-health -->
+
+A passing health check is the proof the whole chain works: the permission profile grants the portal, the API user carries it, and its credentials authenticate.
+
+## 7. Wire the credentials into your connector configs
 
 The credential file and the portal each connector talks to map into the two FortiCloud connectors like this:
 
