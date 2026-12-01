@@ -1,0 +1,55 @@
+# Create a FortiCloud permission profile and API user
+
+Step-ID prefix: `fcw05`
+Devices: `forticloud`
+Goal: photograph the FortiCloud IAM flow the FortiFlex and FortiCloud Asset Management connectors depend on:
+a permission profile that grants the two portals, then an API user assigned to it, ending at the Security Check
+dialog of Download Credentials. Reference flow: the FortiCloud IAM guide (Creating a permission profile,
+Adding an API user) and the FortiFlex API guide's "To create an API user".
+
+## Assumed lab state
+
+- A live FortiCloud session exists at `.docubot/state-forticloud.json` (`make forticloud-signin T=<repo>` from the
+  docubot kit; the operator signs in once, MFA included, and opens Services > IAM once so the IAM app storage is
+  saved with the session).
+- The account has no scratch objects from this chapter (the run's sweep deletes what a dead run left behind).
+- `DOCUBOT_ACCOUNT_MASK` names every account/company string the portal shows in its header (comma-separated), so
+  the pictures mask them along with e-mail addresses and the API user's UUID.
+
+## Student actions
+
+1. Open the IAM portal from the support portal - capture the portal landing (`fcw05-01-open-iam`).
+2. Open **Permission Profiles** - capture the list with the default SysAdmin profile (`fcw05-02-permission-profiles`).
+3. **Add New** - capture the blank New Portal Permission Profiles form (`fcw05-03-new-profile`).
+4. Fill name, description, Status Active - capture the filled form (`fcw05-04-profile-details`).
+5. **Add Portal**, select FortiFlex and Asset Management, **Add** - capture the picker and the cards on the form
+   (`fcw05-05-add-portals`, `fcw05-05-portals-added`).
+6. Set the FortiFlex card to Read and Write - capture the card (`fcw05-06-fortiflex-access`).
+7. Set the Asset Management card's access - capture the card (`fcw05-07-asset-access`).
+8. **Save** - capture the profile in the list (`fcw05-08-profile-saved`). The profile is a scratch object: tracked
+   the moment it exists, deleted by teardown.
+9. Open **Users** - capture the list (`fcw05-09-users-page`).
+10. **Add New > API User**, fill email/description, pick the profile - capture the filled form (`fcw05-10-new-api-user`).
+11. **Add** - capture the row (`fcw05-11-api-user-added`). The user is a scratch object: tracked at creation.
+12. **Download Credentials** - capture the Security Check dialog BEFORE anything is typed
+    (`fcw05-12-download-credentials`), then the operator types the CSV password and Proceeds while the step waits
+    for the download. Automation never types that password.
+
+## Cleanup requirements
+
+- Teardown deletes the API user first, then the permission profile (children before parents), each with a
+  read-back proof. Sweep at run start covers a dead run's ledger.
+- The downloaded CSV is inert once the user is deleted; it stays on the operator's machine.
+- Nothing else in the account changes: the chapter never edits the SysAdmin profile and never touches other users.
+
+## Notes for the author
+
+- SELECTOR STATUS: the driver's selectors are semantic (roles and the guide's control names) and were written
+  from the IAM guide, not from a live portal. The first live pass is a HEADED DISCOVERY PASS: confirm the
+  signed-in marker, the Services > IAM launch (popup or same tab), the portal picker shape (checkbox vs row),
+  the card access controls (role-based vs resource-based) and the Users page's Add New menu. Tighten the
+  selectors in `src/products/forticloud/*` only (one place), not in the spec.
+- The API user email is a fixed `docubot.scratch@example.com` (masked in every picture by the e-mail mask). A
+  same-named object that no run tagged fails the run with a clear reason instead of being deleted.
+- The Security Check dialog belongs to the account's browser session: the CSV download event is the step's
+  completion proof, so the operator's password typing happens inside the step's timeout.
