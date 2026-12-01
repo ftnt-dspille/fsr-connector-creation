@@ -57,10 +57,15 @@ Adding an API user) and the FortiFlex API guide's "To create an API user".
 ## Notes for the author
 
 - SELECTOR STATUS: the driver's selectors are semantic (roles and the guide's control names) and were written
-  from the IAM guide, not from a live portal. The first live pass is a HEADED DISCOVERY PASS: confirm the
-  signed-in marker, the Services > IAM launch (popup or same tab), the portal picker shape (checkbox vs row),
-  the card access controls (role-based vs resource-based) and the Users page's Add New menu. Tighten the
-  selectors in `src/products/forticloud/*` only (one place), not in the spec.
+  from the IAM guide, not from a live portal. ANONYMOUS EXPLORATION (a fresh context, no session) has since
+  live-confirmed the public surface: the support portal is a hash-routed SPA at
+  `https://support.fortinet.com/welcome/#/`; its Services menu and every IAM link exist only when signed in; and
+  `https://support.fortinet.com/iam/#/` is the real IAM app URL, which bounces an anonymous visitor to the
+  Fortinet SAML SSO (`customersso1.fortinet.com`, one password input). The driver now detects that dead-session
+  wall (SSO host, password input, or a visible "Log in" link) and fails with the sign-in instruction instead of
+  timing out. STILL UNCONFIRMED (needs the signed-in run): the signed-in Services menu mechanics, the IAM app's
+  left-nav shape, the portal picker, the card access controls and the Users page's Add New menu. Tighten any of
+  those in `src/products/forticloud/*` only (one place), not in the spec.
 - The credential file's format decides step 13's path: a plain CSV renders straight from the run's downloaded
   copy; a password-protected container needs the operator to extract the CSV and set DOCUBOT_CREDENTIALS_CSV.
   The discovery pass shows which one reality is.
