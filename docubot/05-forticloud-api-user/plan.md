@@ -61,11 +61,20 @@ Adding an API user) and the FortiFlex API guide's "To create an API user".
   live-confirmed the public surface: the support portal is a hash-routed SPA at
   `https://support.fortinet.com/welcome/#/`; its Services menu and every IAM link exist only when signed in; and
   `https://support.fortinet.com/iam/#/` is the real IAM app URL, which bounces an anonymous visitor to the
-  Fortinet SAML SSO (`customersso1.fortinet.com`, one password input). The driver now detects that dead-session
-  wall (SSO host, password input, or a visible "Log in" link) and fails with the sign-in instruction instead of
-  timing out. STILL UNCONFIRMED (needs the signed-in run): the signed-in Services menu mechanics, the IAM app's
-  left-nav shape, the portal picker, the card access controls and the Users page's Add New menu. Tighten any of
-  those in `src/products/forticloud/*` only (one place), not in the spec.
+  Fortinet SAML SSO (`customersso1.fortinet.com`, one password input, an "IAM user - Login with Account ID"
+  mode). The driver now detects that dead-session wall (SSO host, password input, or a visible "Log in" link)
+  and fails with the sign-in instruction instead of timing out.
+- SESSION MODEL (live-verified): the saved storage state does NOT carry the IAM session - a restored context
+  bounces straight back to the SSO, so the session lives in the browser's sessionStorage/memory and cannot be
+  serialized. The sign-in tool therefore keeps a visible browser open on loopback port 9333 and the product
+  attaches to it over CDP (keeper first, saved state + sessionStorage snapshot as fallback). The window must
+  stay open for the run; the chapter needs the operator present anyway at the Security Check step. Liveness
+  scans every page in the context, because a fresh tab may not inherit the per-tab session - the driver adopts
+  the keeper's signed-in IAM tab.
+- STILL UNCONFIRMED (the keeper mapping pass answers these): whether a fresh tab inherits the session, the
+  signed-in Services menu mechanics, the IAM app's left-nav shape, the portal picker, the card access controls
+  and the Users page's Add New menu. Tighten any of those in `src/products/forticloud/*` only (one place), not
+  in the spec.
 - The credential file's format decides step 13's path: a plain CSV renders straight from the run's downloaded
   copy; a password-protected container needs the operator to extract the CSV and set DOCUBOT_CREDENTIALS_CSV.
   The discovery pass shows which one reality is.

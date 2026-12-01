@@ -21,9 +21,11 @@ devices:
     user: <admin-upn>
     pass: "<not used: manual sign-in>"
 
-  # The FortiCloud support portal and the IAM portal it launches (Services > IAM). Sign-in is manual once:
-  # `make forticloud-signin T=<this repo>` (docubot kit) saves the session to .docubot/state-forticloud.json.
-  # The account name or company shown in the header is masked with DOCUBOT_ACCOUNT_MASK (comma-separated).
+  # The FortiCloud support portal and the IAM portal it launches (Services > IAM). Sign-in is manual once and
+  # the sign-in browser STAYS OPEN as the session keeper: `make forticloud-signin T=<this repo>` (docubot kit)
+  # launches it on loopback port 9333 and the run attaches to it - the IAM session cannot be serialized into a
+  # storage state file (live-verified). The account name/id shown in the header is masked with
+  # DOCUBOT_ACCOUNT_MASK (comma-separated).
   forticloud:
     type: gui
     product: forticloud
