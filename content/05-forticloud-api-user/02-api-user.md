@@ -14,6 +14,7 @@ The API user is the identity the connectors sign in with. Its credential file ca
 1. Select **Users** in the left-hand navigation menu.
 
 <!-- capture: fcw05-09-users-page -->
+![fcw05-09-users-page](fcw05-09-users-page.png)
 
 The Users page lists every user in the account scope with its **Type** (IAM user or API user), **Permission Profile** and **Status**.
 
@@ -27,6 +28,7 @@ The Users page lists every user in the account scope with its **Type** (IAM user
 4. Select the permission profile from the previous page in the **Permission Profile** dropdown.
 
 <!-- capture: fcw05-10-new-api-user -->
+![fcw05-10-new-api-user](fcw05-10-new-api-user.png)
 
 ## 3. Add the user
 
@@ -35,6 +37,7 @@ The Users page lists every user in the account scope with its **Type** (IAM user
 1. Select **Add**. The portal creates the user and opens its details, with a success message.
 
 <!-- capture: fcw05-11-api-user-added -->
+![fcw05-11-api-user-added](fcw05-11-api-user-added.png)
 
 If the portal shows a summary grid that asks you to confirm the user, select **Add** there too.
 
@@ -47,8 +50,9 @@ The **API User ID** is the UUID your connector configuration uses as its usernam
 1. Select **Download Credentials**. The **Security Check** dialog opens.
 
 <!-- capture: fcw05-12-download-credentials -->
+![fcw05-12-download-credentials](fcw05-12-download-credentials.png)
 
-2. Enter a password that protects the credential file and select **Proceed**. The CSV downloads to your computer.
+2. Enter a password that protects the credential file and select **Proceed**. A zip file named `API_Credential_<API ID>_<date>.zip` downloads to your computer.
 
 {{% notice warning %}}
 Downloading credentials resets the API user's security credentials every time: any password from an earlier download becomes invalid. Download once, store the password with the rest of the lab's environment file, and do not re-download casually.
@@ -58,11 +62,14 @@ Downloading credentials resets the API user's security credentials every time: a
 
 <!-- step: fcw05-13-open-credentials -->
 
-1. Open the downloaded credential file. It is password-protected: the password is the one set in the Security Check dialog.
+1. Open the downloaded zip. It is password-protected: the password is the one you set in the Security Check dialog. It holds one text file.
 
 <!-- capture: fcw05-13-open-credentials -->
+![fcw05-13-open-credentials](fcw05-13-open-credentials.png)
 
-The file is a CSV with the API user's credentials: the **API ID** (the UUID username) and the password. The picture above shows the file's shape with every value redacted - never share an unredacted credential file, and never commit one.
+The text file lists the API user's credentials, one per line: `apiId` (the API ID, which is the username), `password` (the API user's password), and a client ID for each portal (`clientId for FortiFlex Cloud` is `flexvm`). The picture above shows the file with every value redacted. Never share an unredacted credential file, and never commit one.
+
+The Security Check password only protects the zip. The connector needs the `password` from inside the file.
 
 {{% notice note %}}
 Downloading the credentials a second time resets the user's password and invalidates the first file, so the copy on disk stops working the moment anyone re-downloads. Store the password with the lab's environment file and keep one download per user.
@@ -70,27 +77,44 @@ Downloading the credentials a second time resets the user's password and invalid
 
 ## 6. Add the credentials to FortiSOAR
 
-The connector config takes the API ID as its username and the credential-file password. The chapter's run adds the configuration to the lab's FortiSOAR with the scratch API user, photographs the form and the health check, and removes the configuration afterwards - follow the same steps with your own API user and keep the configuration.
+The connector configuration takes the API ID as its username and the `password` from the credential file. The chapter's run adds the configuration to the lab's FortiSOAR with the scratch API user, and photographs the form and the health check. Follow the same steps with your own API user.
+
+<!-- step: fcw05-14a-content-hub -->
+
+1. In FortiSOAR, select **Content Hub** in the left navigation bar.
+
+<!-- capture: fcw05-14a-content-hub -->
+![fcw05-14a-content-hub](fcw05-14a-content-hub.png)
+
+<!-- step: fcw05-14b-search-connector -->
+
+2. Select the **Manage** tab, which lists installed content, and type `FortiFlex` in the search box. The connector must be installed first.
+
+<!-- capture: fcw05-14b-search-connector -->
+![fcw05-14b-search-connector](fcw05-14b-search-connector.png)
 
 <!-- step: fcw05-14-soar-connector -->
 
-1. In FortiSOAR, open **Automation** > **Connectors** (the Content Hub's connector list) and open the **FortiFlex** connector. The connector must be installed first.
+3. Select the **Fortinet FortiFlex** card to open the connector.
 
 <!-- capture: fcw05-14-soar-connector -->
+![fcw05-14-soar-connector](fcw05-14-soar-connector.png)
 
-2. On the **Configurations** tab, select **Add New Configuration**.
+4. On the **Configurations** tab, select **Add New Configuration**.
 
 <!-- step: fcw05-15-soar-config -->
 
-3. Fill the configuration: a **Configuration Name**, the **Server URL** (`https://support.fortinet.com`), the **Username** (the API ID from the credential file), and the **Client ID** (`flexvm`). Type the credential-file password into the **Password** field.
+5. Fill the configuration: a **Configuration Name**, the **Server URL** (`https://support.fortinet.com`), the **Username** (the API ID from the credential file), and the **Client ID** (`flexvm`). Enter the `password` from the credential file in the **Password** field (not the Security Check password).
 
 <!-- capture: fcw05-15-soar-config -->
+![fcw05-15-soar-config](fcw05-15-soar-config.png)
 
-4. Select **Save**. The connector runs a health check against FortiFlex with the new credentials.
+6. Select **Save**. The connector runs a health check against FortiFlex with the new credentials.
 
 <!-- step: fcw05-16-soar-health -->
 
 <!-- capture: fcw05-16-soar-health -->
+![fcw05-16-soar-health](fcw05-16-soar-health.png)
 
 A passing health check is the proof the whole chain works: the permission profile grants the portal, the API user carries it, and its credentials authenticate.
 
