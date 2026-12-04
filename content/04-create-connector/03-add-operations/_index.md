@@ -90,6 +90,10 @@ Open `info.json` and confirm the operation appears in the `operations` array:
 }
 ```
 
+{{% notice note %}}
+If you edit `info.json` by hand, keep the `annotation` value a single word of letters, digits and underscores, such as `get_random_joke`. A phrase like `Fetch a random dad joke` is rejected at import, and the only error the platform prints is **"Connector with same name is already active."** even when no connector of that name exists. The same importer rule caps the `annotation` at 100 characters.
+{{% /notice %}}
+
 ![img.png](img.png)
 
 ### Write the Python function
