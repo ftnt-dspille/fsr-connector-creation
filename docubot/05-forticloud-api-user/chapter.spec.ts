@@ -3,7 +3,7 @@
 // show it with every value redacted, and add the credentials to the FortiFlex connector on FortiSOAR.
 //
 // IDEMPOTENT: every step makes its state true instead of doing its action once, so any step runs alone
-// (ONLY=<id>) or again without side effects, and a fingerprint-skipped step never breaks a later one:
+// (ONLY=<id>) or again without side effects, and a skipped step never breaks a later one:
 //   - form steps (03-07, 10) open a fresh form and fill it up to their own stage when the form is not already
 //     there (they never save);
 //   - 08 reuses the profile when it exists, else saves it; 11 reuses the scratch API user (found by the
