@@ -331,14 +331,14 @@ Write a function that cleans and validates a server URL entered by a user.
 #
 # Example:
 #   clean_url("  https://api.example.com/  ") → "https://api.example.com"
-#   clean_url("https://siem.local")           → "https://siem.local"
+#   clean_url("https://fortisoar.example.com")  → "https://fortisoar.example.com"
 
 # Your code here
 
 
 # Test it
 print(clean_url("  https://api.example.com/  "))  # https://api.example.com
-print(clean_url("https://siem.local"))  # https://siem.local
+print(clean_url("https://fortisoar.example.com"))  # https://fortisoar.example.com
 print(clean_url("  https://host.com///  "))  # https://host.com//
 ```
 
@@ -358,7 +358,7 @@ def clean_url(url):
 
 
 print(clean_url("  https://api.example.com/  "))  # https://api.example.com
-print(clean_url("https://siem.local"))  # https://siem.local
+print(clean_url("https://fortisoar.example.com"))  # https://fortisoar.example.com
 print(clean_url("  https://host.com///  "))  # https://host.com
 ```
 
